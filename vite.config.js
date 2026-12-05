@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'src/index.html'),
         'covered-privacy': resolve(__dirname, 'src/covered-privacy.html'),
+        'transport-privacy': resolve(__dirname, 'src/transport-privacy.html'),
       },
     },
   },
