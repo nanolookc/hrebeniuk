@@ -31,7 +31,7 @@
         });
       }
     </script>
-    <main class="px-5 py-10 mx-auto max-w-4xl md:px-10 md:py-16">
+    <main class="px-5 py-10 mx-auto max-w-(--site-content-width) md:px-10 md:py-16">
       <header class="mb-14">
         <div class="mt-5">
           <div class="hero-layout">
@@ -64,101 +64,82 @@
         </div>
       </header>
 
-      <section >
-        <h2 class="text-2xl font-semibold text-white md:text-3xl">Selected work</h2>
-        <div class="work-list mt-7">
-          <article class="featured-work featured-work-with-preview">
-            <div class="featured-work-copy">
-              <p class="text-sm font-medium text-neutral-400">Founder</p>
-              <h3 class="mt-2 text-2xl font-semibold text-white">
-                <a href="https://delator.io" class="transition-opacity hover:opacity-70">Delator</a>
-              </h3>
-              <p class="mt-3 text-neutral-300">
-                Research platform for tracking narratives, topics, and authors on X.
-                Explore emerging discussions, follow how narratives evolve, and
-                research connections between people and ideas.
-              </p>
-            </div>
-            <a href="https://delator.io" class="project-preview-link featured-work-preview" aria-label="Open Delator">
-              <img src="./delator-preview.webp" alt="Delator narrative research interface" class="project-preview-image" width="960" height="600" loading="lazy" />
-            </a>
-          </article>
+      <section>
+        <div class="flex items-center justify-between gap-4">
+          <h2 id="selected-work-title" class="text-2xl font-semibold text-white md:text-3xl">Selected work</h2>
+          <div class="flex">
+            <button type="button" class="work-arrow" data-work-step="-1" aria-controls="work-carousel" aria-label="Previous project" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <button type="button" class="work-arrow" data-work-step="1" aria-controls="work-carousel" aria-label="Next project">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="work-carousel" class="work-carousel mt-7" role="region" aria-labelledby="selected-work-title">
+          <div class="work-track">
+            <article class="work-card">
+              <a href="https://delator.io" class="work-card-link" data-project-id="delator" aria-haspopup="dialog">
+                <div class="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 pr-11">
+                  <h3 class="text-2xl font-semibold text-white">Delator</h3>
+                  <p class="text-sm font-medium text-neutral-400">Founder</p>
+                </div>
+                <div class="project-preview-link work-card-preview">
+                  <img src="./delator-preview.webp" alt="Delator narrative research interface" class="project-preview-image" width="960" height="600" loading="lazy" />
+                </div>
+              </a>
+              <a href="https://delator.io" class="work-site-link" aria-label="Visit the Delator website">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </a>
+            </article>
 
-          <article class="featured-work featured-work-with-preview">
-            <div class="featured-work-copy">
-            <p
-              class="flex flex-wrap gap-x-3 gap-y-1 text-sm font-medium text-neutral-400"
-            >
-              <span>Product Engineer, UI/UX</span>
-              <span>2020 - now</span>
-            </p>
-            <h3 class="mt-2 text-2xl font-semibold text-white">
-              <span class="flex flex-wrap gap-x-3 gap-y-1 items-center">
-                <a
-                  href="https://moni.ai"
-                  class="transition-opacity hover:opacity-70"
-                  >Moni<span class="font-normal text-neutral-300">,</span></a
-                >
-                <a
-                  href="https://research.moni.ai"
-                  class="transition-opacity hover:opacity-70"
-                  >Moni Research</a
-                >
-              </span>
-            </h3>
-            <div class="flex flex-wrap gap-2 mt-3">
-              <span class="project-tag">React</span>
-              <span class="project-tag">Nodejs</span>
-              <span class="project-tag">GCP/Kubernetes</span>
-              <span class="project-tag">PostgreSQL</span>
-              <span class="project-tag">Vector RAG</span>
-              <span class="project-tag">AI</span>
-            </div>
-            <p class="mt-3 text-neutral-300">
-              Built AI pipelines scoring 60K+ projects and processing 210K+
-              tweets per month, with real-time narrative detection on X.
-              Developed the feed and AI chat using fine-tuned Gemma models
-              and PostgreSQL-based RAG.
-            </p>
-            </div>
-            <a href="https://moni.ai" class="project-preview-link featured-work-preview" aria-label="Open Moni">
-              <img src="./moni-preview.webp" alt="Moni website preview" class="project-preview-image" width="960" height="600" loading="lazy" />
-            </a>
-          </article>
+            <article class="work-card">
+              <a href="https://moni.ai" class="work-card-link" data-project-id="moni" aria-haspopup="dialog">
+                <div class="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 pr-11">
+                  <h3 class="text-2xl font-semibold text-white">Moni</h3>
+                  <p class="text-sm font-medium text-neutral-400">Product Engineer, UI/UX</p>
+                </div>
+                <div class="project-preview-link work-card-preview">
+                  <img src="./moni-preview.webp" alt="Moni website preview" class="project-preview-image" width="960" height="600" loading="lazy" />
+                </div>
+              </a>
+              <a href="https://moni.ai" class="work-site-link" aria-label="Visit the Moni website">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </a>
+            </article>
 
-          <article class="featured-work featured-work-with-preview">
-            <div class="featured-work-copy">
-            <p
-              class="flex flex-wrap gap-x-3 gap-y-1 text-sm font-medium text-neutral-400"
-            >
-              <span>Founder</span>
-              <span>2025 - now</span>
-            </p>
-            <h3 class="mt-2 text-2xl font-semibold text-white">
-              <a
-                href="https://timecoder.io"
-                class="transition-opacity hover:opacity-70"
-                >Timecoder</a
-              >
-            </h3>
-            <div class="flex flex-wrap gap-2 mt-3">
-              <span class="project-tag">Vue</span>
-              <span class="project-tag">Bun</span>
-              <span class="project-tag">Elysia</span>
-              <span class="project-tag">AI SDK</span>
-            </div>
-            <p class="mt-3 text-neutral-300">
-              Video timestamps generated in seconds. Founded and built
-              the entire product, from UX and interface design to frontend
-              and backend.
-            </p>
-            </div>
-            <a href="https://timecoder.io" class="project-preview-link featured-work-preview" aria-label="Open Timecoder">
-              <img src="./timecoder-preview.webp" alt="Timecoder website preview" class="project-preview-image" width="960" height="600" loading="lazy" />
-            </a>
-          </article>
+            <article class="work-card">
+              <a href="https://timecoder.io" class="work-card-link" data-project-id="timecoder" aria-haspopup="dialog">
+                <div class="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 pr-11">
+                  <h3 class="text-2xl font-semibold text-white">Timecoder</h3>
+                  <p class="text-sm font-medium text-neutral-400">Founder</p>
+                </div>
+                <div class="project-preview-link work-card-preview">
+                  <img src="./timecoder-preview.webp" alt="Timecoder website preview" class="project-preview-image" width="960" height="600" loading="lazy" />
+                </div>
+              </a>
+              <a href="https://timecoder.io" class="work-site-link" aria-label="Visit the Timecoder website">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
 
-          <article >
+      <section class="work-history mt-14">
+        <h2 class="text-2xl font-semibold text-white md:text-3xl">Other work</h2>
+        <div class="mt-7 space-y-8">
+          <article>
             <p
               class="flex flex-wrap gap-x-3 gap-y-1 text-sm font-medium text-neutral-400"
             >
@@ -174,7 +155,7 @@
             </p>
           </article>
 
-          <article >
+          <article>
             <p
               class="text-sm font-medium text-neutral-400"
             >
@@ -385,24 +366,27 @@
         <header class="modal-header">
           <div>
             <h3 id="project-modal-title" class="text-2xl font-semibold text-white md:text-3xl"></h3>
+            <p id="project-modal-period" class="mt-1 text-sm font-medium text-neutral-400" hidden></p>
           </div>
           <button type="button" data-modal-close class="modal-close-btn" aria-label="Close details" autofocus>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
           </button>
         </header>
         <div class="modal-body">
-          <p id="project-modal-description" class="modal-description"></p>
-          <div id="project-modal-stack" class="flex flex-wrap gap-2 mt-5"></div>
           <figure id="project-modal-figure" class="modal-figure" aria-busy="false">
             <img id="project-modal-image" alt="" class="modal-image" />
             <figcaption id="project-modal-image-status" class="modal-image-status" role="status" hidden></figcaption>
           </figure>
-        </div>
-        <footer class="modal-footer">
-          <div id="project-modal-links">
-            <a id="project-modal-github" href="#" target="_blank" rel="noreferrer" class="modal-project-link">Open on GitHub</a>
+          <div class="modal-details">
+            <div>
+              <p id="project-modal-description" class="modal-description"></p>
+              <div id="project-modal-stack" class="mt-4 flex flex-wrap gap-2"></div>
+            </div>
+            <div id="project-modal-links">
+              <a id="project-modal-github" href="#" target="_blank" rel="noreferrer" class="modal-project-link">Open on GitHub</a>
+            </div>
           </div>
-        </footer>
+        </div>
       </dialog>
 
       <footer class="pt-8 mt-16">
@@ -473,6 +457,53 @@
       </footer>
     </main>
     <script>
+      const workTrack = document.querySelector(".work-track");
+      const workCards = [...workTrack.children];
+      const workArrows = [...document.querySelectorAll("[data-work-step]")];
+      const wideWorkLayout = window.matchMedia("(min-width: 768px)");
+      let firstWorkCard = 0;
+
+      function showWorkCards(index) {
+        const cardsPerView = wideWorkLayout.matches ? 2 : 1;
+        const lastIndex = workCards.length - cardsPerView;
+        firstWorkCard = Math.max(0, Math.min(index, lastIndex));
+        workTrack.style.setProperty("--work-index", firstWorkCard);
+
+        workArrows[0].disabled = firstWorkCard === 0;
+        workArrows[1].disabled = firstWorkCard === lastIndex;
+
+        workCards.forEach((card, cardIndex) => {
+          const inView = cardIndex >= firstWorkCard && cardIndex < firstWorkCard + cardsPerView;
+          card.querySelectorAll("a").forEach((link) => {
+            link.tabIndex = inView ? 0 : -1;
+          });
+        });
+      }
+
+      workArrows.forEach((arrow) => {
+        arrow.addEventListener("click", () => {
+          const step = Number(arrow.dataset.workStep);
+          showWorkCards(firstWorkCard + step);
+          if (arrow.disabled) workArrows[step > 0 ? 0 : 1].focus();
+        });
+      });
+
+      workTrack.addEventListener("click", (event) => {
+        if (event.target.closest(".work-site-link")) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        const index = workCards.indexOf(event.target.closest(".work-card"));
+        const cardsPerView = wideWorkLayout.matches ? 2 : 1;
+        if (index < 0 || (index >= firstWorkCard && index < firstWorkCard + cardsPerView)) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+        showWorkCards(index);
+      }, { capture: true });
+
+      wideWorkLayout.addEventListener("change", () => showWorkCards(firstWorkCard));
+      showWorkCards(0);
+
       const copyButton = document.getElementById("copy-email-btn");
       if (copyButton) {
         copyButton.addEventListener("click", async () => {
@@ -509,6 +540,38 @@
       });
 
       const projectDetails = {
+        delator: {
+          title: "Delator",
+          description:
+            "Research platform for tracking narratives, topics, and authors on X. Explore emerging discussions, follow how narratives evolve, and research connections between people and ideas.",
+          stack: ["Bun", "TanStack Start", "React", "Kubernetes"],
+          imageSrc: "./delator-preview.webp",
+          imageAlt: "Delator narrative research interface",
+          url: "https://delator.io",
+          linkLabel: "Open project",
+        },
+        moni: {
+          title: "Moni",
+          period: "2020 - now",
+          description:
+            "Built AI pipelines scoring 60K+ projects and processing 210K+ tweets per month, with real-time narrative detection on X. Developed the feed and AI chat using fine-tuned Gemma models and PostgreSQL-based RAG.",
+          stack: ["React", "Nodejs", "GCP/Kubernetes", "PostgreSQL", "Vector RAG", "AI"],
+          imageSrc: "./moni-preview.webp",
+          imageAlt: "Moni website preview",
+          url: "https://moni.ai",
+          linkLabel: "Open project",
+        },
+        timecoder: {
+          title: "Timecoder",
+          period: "2025 - now",
+          description:
+            "Video timestamps generated in seconds. Founded and built the entire product, from UX and interface design to frontend and backend.",
+          stack: ["Vue", "Bun", "Elysia", "AI SDK"],
+          imageSrc: "./timecoder-preview.webp",
+          imageAlt: "Timecoder website preview",
+          url: "https://timecoder.io",
+          linkLabel: "Open project",
+        },
         "nlk-term": {
           title: "nlk-term",
           description:
@@ -516,7 +579,7 @@
           stack: ["Vue", "Tauri", "Tailwind"],
           imageSrc: "./nlk-term-screenshot.png",
           imageAlt: "nlk-term screenshot",
-          githubUrl: "https://github.com/nanolookc/nlk-term",
+          url: "https://github.com/nanolookc/nlk-term",
           linkLabel: "Open on GitHub",
         },
         "codex-room": {
@@ -526,7 +589,7 @@
           stack: ["Vue", "Elysia", "TypeScript"],
           imageSrc: "./codex-room-screenshot.png",
           imageAlt: "Codex Room screenshot",
-          githubUrl: "https://github.com/nanolookc/codex-room",
+          url: "https://github.com/nanolookc/codex-room",
           linkLabel: "Open on GitHub",
         },
         "transport-map": {
@@ -536,7 +599,7 @@
           stack: ["Vue", "TypeScript", "Elysia", "Tailwind"],
           imageSrc: "./transport-map-screenshot.webp",
           imageAlt: "Transport Map screenshot",
-          githubUrl: "https://github.com/nanolookc/transport-map",
+          url: "https://github.com/nanolookc/transport-map",
           linkLabel: "Open on GitHub",
         },
         "knuckle-duster": {
@@ -546,7 +609,7 @@
           stack: ["Vue", "Elysia", "WebSockets"],
           imageSrc: "./bones.png",
           imageAlt: "KNUCKLE-DUSTER screenshot",
-          githubUrl: "https://bones.hrebeni.uk",
+          url: "https://bones.hrebeni.uk",
           linkLabel: "Open project",
         },
       };
@@ -559,6 +622,7 @@
       const modalDescription = document.getElementById(
         "project-modal-description",
       );
+      const modalPeriod = document.getElementById("project-modal-period");
       const modalStack = document.getElementById("project-modal-stack");
       const modalFigure = document.getElementById("project-modal-figure");
       const modalImage = document.getElementById("project-modal-image");
@@ -575,6 +639,8 @@
 
       modalTriggers.forEach((trigger) => {
         trigger.addEventListener("click", (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
           event.preventDefault();
           const projectId = trigger.getAttribute("data-project-id");
           if (!projectId || !(projectModal instanceof HTMLDialogElement))
@@ -594,9 +660,11 @@
 
           modalTitle.textContent = project.title;
           modalDescription.textContent = project.description;
-          if (project.githubUrl) {
+          modalPeriod.textContent = project.period ?? "";
+          modalPeriod.hidden = !project.period;
+          if (project.url) {
             modalLinks?.classList.remove("hidden");
-            modalGithub.href = project.githubUrl;
+            modalGithub.href = project.url;
             modalGithub.textContent = project.linkLabel || "Open link";
           } else {
             modalLinks?.classList.add("hidden");
