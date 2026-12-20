@@ -365,11 +365,14 @@
       >
         <header class="modal-header">
           <div>
-            <h3 id="project-modal-title" class="text-2xl font-semibold text-white md:text-3xl"></h3>
-            <p id="project-modal-period" class="mt-1 text-sm font-medium text-neutral-400" hidden></p>
+            <h3 id="project-modal-title" class="modal-title" tabindex="-1" autofocus></h3>
+            <div class="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm font-medium text-neutral-400">
+              <span id="project-modal-role" hidden></span>
+              <span id="project-modal-period" hidden></span>
+            </div>
           </div>
-          <button type="button" data-modal-close class="modal-close-btn" aria-label="Close details" autofocus>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          <button type="button" data-modal-close class="modal-close-btn" aria-label="Close details">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
           </button>
         </header>
         <div class="modal-body">
@@ -378,15 +381,13 @@
             <figcaption id="project-modal-image-status" class="modal-image-status" role="status" hidden></figcaption>
           </figure>
           <div class="modal-details">
-            <div>
-              <p id="project-modal-description" class="modal-description"></p>
-              <div id="project-modal-stack" class="mt-4 flex flex-wrap gap-2"></div>
-            </div>
-            <div id="project-modal-links">
-              <a id="project-modal-github" href="#" target="_blank" rel="noreferrer" class="modal-project-link">Open on GitHub</a>
-            </div>
+            <p id="project-modal-description" class="modal-description"></p>
+            <div id="project-modal-stack" class="mt-3 flex flex-wrap gap-2"></div>
           </div>
         </div>
+        <footer id="project-modal-links" class="modal-actions">
+          <a id="project-modal-github" href="#" target="_blank" rel="noreferrer" class="modal-project-link">Open on GitHub</a>
+        </footer>
       </dialog>
 
       <footer class="pt-8 mt-16">
@@ -542,27 +543,30 @@
       const projectDetails = {
         delator: {
           title: "Delator",
+          role: "Founder",
           description:
             "Research platform for tracking narratives, topics, and authors on X. Explore emerging discussions, follow how narratives evolve, and research connections between people and ideas.",
           stack: ["Bun", "TanStack Start", "React", "Kubernetes"],
-          imageSrc: "./delator-preview.webp",
+          imageSrc: "./delator-screenshot.webp",
           imageAlt: "Delator narrative research interface",
           url: "https://delator.io",
           linkLabel: "Open project",
         },
         moni: {
           title: "Moni",
+          role: "Product Engineer, UI/UX",
           period: "2020 - now",
           description:
             "Built AI pipelines scoring 60K+ projects and processing 210K+ tweets per month, with real-time narrative detection on X. Developed the feed and AI chat using fine-tuned Gemma models and PostgreSQL-based RAG.",
           stack: ["React", "Nodejs", "GCP/Kubernetes", "PostgreSQL", "Vector RAG", "AI"],
-          imageSrc: "./moni-preview.webp",
+          imageSrc: "./moni-screenshot.webp",
           imageAlt: "Moni website preview",
           url: "https://moni.ai",
           linkLabel: "Open project",
         },
         timecoder: {
           title: "Timecoder",
+          role: "Founder",
           period: "2025 - now",
           description:
             "Video timestamps generated in seconds. Founded and built the entire product, from UX and interface design to frontend and backend.",
@@ -597,7 +601,7 @@
           description:
             "Public transport map for cities with GTFS support. Currently tested with Iasi and other Romanian cities via the Tranzy.ai API.",
           stack: ["Vue", "TypeScript", "Elysia", "Tailwind"],
-          imageSrc: "./transport-map-screenshot.webp",
+          imageSrc: "./transport-map-detail.webp",
           imageAlt: "Transport Map screenshot",
           url: "https://github.com/nanolookc/transport-map",
           linkLabel: "Open on GitHub",
@@ -622,6 +626,7 @@
       const modalDescription = document.getElementById(
         "project-modal-description",
       );
+      const modalRole = document.getElementById("project-modal-role");
       const modalPeriod = document.getElementById("project-modal-period");
       const modalStack = document.getElementById("project-modal-stack");
       const modalFigure = document.getElementById("project-modal-figure");
@@ -660,6 +665,8 @@
 
           modalTitle.textContent = project.title;
           modalDescription.textContent = project.description;
+          modalRole.textContent = project.role ?? "";
+          modalRole.hidden = !project.role;
           modalPeriod.textContent = project.period ?? "";
           modalPeriod.hidden = !project.period;
           if (project.url) {
